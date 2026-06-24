@@ -1,0 +1,40 @@
+id: chest_pain
+symptom: chest pain
+required_fields:
+  - duration_days
+  - shortness_of_breath
+  - sweating
+  - severity
+red_flags:
+  - shortness_of_breath
+  - sweating
+rules:
+  - id: CP-001
+    conditions:
+      shortness_of_breath: true
+    disposition: EMERGENCY
+  - id: CP-002
+    conditions:
+      sweating: true
+    disposition: EMERGENCY
+  - id: CP-003
+    conditions:
+      severity: severe
+    disposition: URGENT_CARE
+  - id: CP-004
+    conditions:
+      duration_days:
+        min: 2
+      severity: moderate
+    disposition: URGENT_CARE
+  - id: CP-005
+    conditions:
+      duration_days:
+        max: 1
+      severity: mild
+      shortness_of_breath: false
+      sweating: false
+    disposition: TELEHEALTH
+safety_netting:
+  - Seek emergency care immediately if chest pain worsens or breathing becomes difficult.
+  - Seek emergency care immediately for fainting, new weakness, or confusion.

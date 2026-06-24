@@ -1,0 +1,34 @@
+id: headache
+symptom: headache
+required_fields:
+  - duration_days
+  - severity
+  - stiff_neck
+  - light_sensitivity
+  - worsening
+red_flags:
+  - stiff_neck
+rules:
+  - id: HD-001
+    conditions:
+      severity: mild
+      stiff_neck: false
+      light_sensitivity: false
+      worsening: false
+    disposition: SELF_CARE
+  - id: HD-002
+    conditions:
+      severity: moderate
+      worsening: false
+    disposition: TELEHEALTH
+  - id: HD-003
+    conditions:
+      worsening: true
+    disposition: PRIMARY_CARE
+  - id: HD-004
+    conditions:
+      stiff_neck: true
+    disposition: URGENT_CARE
+safety_netting:
+  - Seek urgent care if the headache rapidly worsens or you develop a stiff neck.
+  - Seek emergency care immediately for slurred speech, weakness, fainting, or trouble breathing.

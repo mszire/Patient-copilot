@@ -1,0 +1,35 @@
+id: fever
+symptom: fever
+required_fields:
+  - duration_days
+  - severity
+  - able_to_drink_fluids
+  - dehydration_signs
+red_flags:
+  - dehydration_signs
+rules:
+  - id: FV-001
+    conditions:
+      severity: mild
+      duration_days:
+        max: 2
+      able_to_drink_fluids: true
+      dehydration_signs: false
+    disposition: SELF_CARE
+  - id: FV-002
+    conditions:
+      duration_days:
+        min: 3
+      able_to_drink_fluids: true
+    disposition: PRIMARY_CARE
+  - id: FV-003
+    conditions:
+      able_to_drink_fluids: false
+    disposition: URGENT_CARE
+  - id: FV-004
+    conditions:
+      dehydration_signs: true
+    disposition: URGENT_CARE
+safety_netting:
+  - Seek urgent care if you cannot keep fluids down or notice dehydration.
+  - Seek emergency care immediately if confusion, breathing difficulty, or fainting occurs.

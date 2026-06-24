@@ -1,0 +1,14 @@
+fastapi>=0.115.0,<1.0.0
+google-genai>=1.21.1,<2.0.0
+httpx>=0.28.0,<1.0.0
+langchain>=0.3.0,<0.4.0
+langchain-core>=0.3.0,<0.4.0
+langchain-google-genai>=2.0.0,<3.0.0
+langgraph>=0.2.0,<0.3.0
+langsmith>=0.1.0,<0.2.0
+pydantic>=2.9.0,<3.0.0
+pydantic-settings>=2.5.0,<3.0.0
+pyyaml>=6.0.2,<7.0.0
+sqlalchemy>=2.0.35,<3.0.0
+streamlit>=1.36.0,<2.0.0
+uvicorn[standard]>=0.30.0,<1.0.0

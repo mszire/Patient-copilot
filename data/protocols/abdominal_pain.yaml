@@ -1,0 +1,39 @@
+id: abdominal_pain
+symptom: abdominal pain
+required_fields:
+  - duration_days
+  - severity
+  - vomiting
+  - blood_in_stool
+red_flags:
+  - blood_in_stool
+rules:
+  - id: AP-001
+    conditions:
+      severity: mild
+      vomiting: false
+      blood_in_stool: false
+      duration_days:
+        max: 1
+    disposition: SELF_CARE
+  - id: AP-002
+    conditions:
+      severity: moderate
+      vomiting: false
+      blood_in_stool: false
+    disposition: TELEHEALTH
+  - id: AP-005
+    conditions:
+      severity: severe
+    disposition: URGENT_CARE
+  - id: AP-003
+    conditions:
+      vomiting: true
+    disposition: URGENT_CARE
+  - id: AP-004
+    conditions:
+      blood_in_stool: true
+    disposition: URGENT_CARE
+safety_netting:
+  - Seek urgent care if pain becomes severe, vomiting starts, or blood appears in stool.
+  - Seek emergency care immediately for fainting, confusion, or trouble breathing.

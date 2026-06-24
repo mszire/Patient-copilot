@@ -1,0 +1,37 @@
+id: cough
+symptom: cough
+required_fields:
+  - duration_days
+  - fever
+  - shortness_of_breath
+  - bloody_cough
+red_flags:
+  - shortness_of_breath
+  - bloody_cough
+rules:
+  - id: CO-001
+    conditions:
+      fever: false
+      shortness_of_breath: false
+      bloody_cough: false
+      duration_days:
+        max: 5
+    disposition: SELF_CARE
+  - id: CO-002
+    conditions:
+      fever: true
+      shortness_of_breath: false
+      bloody_cough: false
+    disposition: TELEHEALTH
+  - id: CO-003
+    conditions:
+      duration_days:
+        min: 10
+    disposition: PRIMARY_CARE
+  - id: CO-004
+    conditions:
+      bloody_cough: true
+    disposition: URGENT_CARE
+safety_netting:
+  - Seek urgent or emergency care if breathing becomes difficult or you cough up blood.
+  - Seek primary care if the cough lasts longer than expected or gets worse.

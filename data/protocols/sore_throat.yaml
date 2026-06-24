@@ -1,0 +1,33 @@
+id: sore_throat
+symptom: sore throat
+required_fields:
+  - duration_days
+  - fever
+  - difficulty_swallowing
+  - severity
+red_flags:
+  - difficulty_swallowing
+rules:
+  - id: ST-001
+    conditions:
+      fever: false
+      difficulty_swallowing: false
+      severity: mild
+    disposition: SELF_CARE
+  - id: ST-002
+    conditions:
+      fever: true
+      difficulty_swallowing: false
+    disposition: PRIMARY_CARE
+  - id: ST-003
+    conditions:
+      difficulty_swallowing: true
+    disposition: URGENT_CARE
+  - id: ST-004
+    conditions:
+      duration_days:
+        min: 7
+    disposition: PRIMARY_CARE
+safety_netting:
+  - Seek urgent care if swallowing becomes difficult or you cannot stay hydrated.
+  - Seek emergency care immediately if breathing becomes difficult.
